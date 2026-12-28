@@ -1,0 +1,18 @@
+name: Alpaca documentation gate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm core project guidance exists
+        shell: bash
+        run: |
+          set -eu
+          for doc in AGENTS.md style-guide.md REVIEW.md feature-map.MD docs/agent-workflow.md; do
+            test -s "$doc" || { echo "Missing $doc"; exit 1; }
+          done
