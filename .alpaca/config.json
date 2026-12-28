@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "alpaca_version": "0.1.0",
+  "project": "alpaca-interface",
+  "profile": "python",
+  "skills": false,
+  "github_docs_workflow": false
+}
